@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORVION | Premium Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f7f7;color:#171717}
+header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:#d6b45c}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;padding:11px 17px;border-radius:5px;font-weight:bold}
+.gold{background:#d6b45c;color:#111}
+.hero{background:#171717;color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:clamp(35px,6vw,65px);margin-bottom:15px}
+.hero h1 span{color:#d6b45c}
+.hero p{color:#ddd;line-height:1.7}
+.hero button{margin-top:25px}
+.search{padding:25px 6%;display:flex;gap:10px}
+.search input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:5px;font-size:15px}
+section{padding:30px 6%}
+h2{margin-bottom:22px}
+.categories{display:flex;gap:12px;flex-wrap:wrap}
+.categories button{background:white;border:1px solid #ddd}
+.categories button:hover{background:#d6b45c}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.card{background:white;border-radius:9px;overflow:hidden;border:1px solid #eee}
+.card img{width:100%;height:175px;object-fit:cover;background:#eee}
+.card-content{padding:15px}
+.card h3{margin-bottom:10px;font-size:17px}
+.price{color:#a77d20;font-size:19px;font-weight:bold;margin:12px 0}
+.card button{width:100%}
+.info{background:#171717;color:white;text-align:center;padding:35px 15px;line-height:2}
+.info span{color:#d6b45c}
+footer{text-align:center;background:#080808;color:#aaa;padding:22px;font-size:13px}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:45px 5%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">CORVION</div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<button class="gold" onclick="toggleLanguage()" id="lang">বাংলা</button>
+<span>🛒 <b id="cart">0</b></span>
+</nav>
+</header>
+<div class="hero">
+<h1 id="headline">Discover <span>Premium</span> Shopping</h1>
+<p id="subheadline">Fashion, Electronics, Grocery and more — All in one marketplace.</p>
+<button class="gold" onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+</div>
+<div class="search">
+<input id="search" placeholder="Search products..." oninput="renderProducts()">
+</div>
+<section id="categories">
+<h2 id="catTitle">Shop by Category</h2>
+<div class="categories" id="categoryButtons"></div>
+</section>
+<section id="products">
+<h2 id="productTitle">Featured Products</h2>
+<div class="products" id="productGrid"></div>
+</section>
+<div class="info">
+<h2>Welcome to <span>CORVION</span></h2>
+<p id="infoText">Your trusted destination for everyday shopping.</p>
+<p>Secure Shopping | Quality Products | Great Value</p>
+</div>
+<footer>© 2026 CORVION. All Rights Reserved.</footer>
+<script>
+const products=[
+{name:"Classic Fashion",category:"Fashion",price:1200,image:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500"},
+{name:"Smart Electronics",category:"Electronics",price:3500,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{name:"Beauty Essentials",category:"Cosmetics",price:850,image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"},
+{name:"Casual Shoes",category:"Shoes",price:1800,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{name:"Home Collection",category:"Home & Kitchen",price:2200,image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500"},
+{name:"Fresh Grocery",category:"Grocery",price:500,image:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"}
+];
+let cart=0,selected="All",bangla=false;
+const categories=["All","Fashion","Electronics","Grocery","Cosmetics","Shoes","Home & Kitchen"];
+function renderCategories(){
+document.getElementById("categoryButtons").innerHTML=categories.map(c=>'<button onclick="selectCategory(\''+c+'\')">'+(bangla?({"All":"সব","Fashion":"ফ্যাশন","Electronics":"ইলেকট্রনিক্স","Grocery":"মুদি","Cosmetics":"প্রসাধনী","Shoes":"জুতা","Home & Kitchen":"ঘর ও রান্নাঘর"}[c]):c)+'</button>').join("");
+}
+function selectCategory(c){selected=c;renderProducts()}
+function renderProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=products.filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(q));
+document.getElementById("productGrid").innerHTML=filtered.map(p=>'<div class="card"><img src="'+p.image+'" alt="'+p.name+'"><div class="card-content"><h3>'+p.name+'</h3><p>'+p.category+'</p><div class="price">৳ '+p.price.toLocaleString("en-IN")+'</div><button class="gold" onclick="addCart()">'+(bangla?"কার্টে যোগ করুন":"Add to Cart")+'</button></div></div>').join("")||"<p>No products found.</p>";
+}
+function addCart(){cart++;document.getElementById("cart").innerText=cart}
+function toggleLanguage(){
+bangla=!bangla;
+document.getElementById("lang").innerText=bangla?"English":"বাংলা";
+document.getElementById("headline").innerHTML=bangla?'আপনার <span>প্রিমিয়াম</span> শপিং':'Discover <span>Premium</span> Shopping';
+document.getElementById("subheadline").innerText=bangla?"ফ্যাশন, ইলেকট্রনিক্স, মুদি ও আরও অনেক কিছু — একই মার্কেটপ্লেসে।":"Fashion, Electronics, Grocery and more — All in one marketplace.";
+document.getElementById("catTitle").innerText=bangla?"ক্যাটাগরি অনুযায়ী কিনুন":"Shop by Category";
+document.getElementById("productTitle").innerText=bangla?"বিশেষ পণ্য":"Featured Products";
+document.getElementById("infoText").innerText=bangla?"আপনার প্রতিদিনের কেনাকাটার বিশ্বস্ত ঠিকানা।":"Your trusted destination for everyday shopping.";
+renderCategories();renderProducts();
+}
+renderCategories();renderProducts();
+</script>
+</body>
+</html>
