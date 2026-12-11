@@ -1,108 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CORVION | Premium Marketplace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="CORVION — a premium multi-category shopping marketplace in Bangladesh.">
+<title>CORVION — Premium Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f7f7;color:#171717}
-header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:29px;font-weight:900;letter-spacing:3px;color:#d6b45c}
-nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-button{cursor:pointer;border:0;padding:11px 17px;border-radius:5px;font-weight:bold}
-.gold{background:#d6b45c;color:#111}
-.hero{background:#171717;color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:clamp(35px,6vw,65px);margin-bottom:15px}
-.hero h1 span{color:#d6b45c}
-.hero p{color:#ddd;line-height:1.7}
-.hero button{margin-top:25px}
-.search{padding:25px 6%;display:flex;gap:10px}
-.search input{flex:1;min-width:0;padding:14px;border:1px solid #ddd;border-radius:5px;font-size:15px}
-section{padding:30px 6%}
-h2{margin-bottom:22px}
-.categories{display:flex;gap:12px;flex-wrap:wrap}
-.categories button{background:white;border:1px solid #ddd}
-.categories button:hover{background:#d6b45c}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
-.card{background:white;border-radius:9px;overflow:hidden;border:1px solid #eee}
-.card img{width:100%;height:175px;object-fit:cover;background:#eee}
-.card-content{padding:15px}
-.card h3{margin-bottom:10px;font-size:17px}
-.price{color:#a77d20;font-size:19px;font-weight:bold;margin:12px 0}
-.card button{width:100%}
-.info{background:#171717;color:white;text-align:center;padding:35px 15px;line-height:2}
-.info span{color:#d6b45c}
-footer{text-align:center;background:#080808;color:#aaa;padding:22px;font-size:13px}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:45px 5%}}
+:root{--ink:#111;--gold:#c9a64d;--gold2:#e4cc83;--paper:#f7f6f2;--muted:#777;--line:#e9e6de;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.topline{background:#080808;color:#ddd;text-align:center;padding:8px 12px;font-size:11px;letter-spacing:1.4px}.header{background:#111;color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #282828}.head-inner{max-width:1280px;margin:auto;padding:17px 26px;display:flex;align-items:center;gap:28px}.brand{font-weight:800;font-size:28px;letter-spacing:4px;color:var(--gold2);text-decoration:none;white-space:nowrap}.searchbox{display:flex;flex:1;max-width:620px;background:#fff;border-radius:4px;overflow:hidden}.searchbox input{border:0;outline:0;padding:13px 15px;width:100%;min-width:0;color:#222}.searchbox button{border:0;background:var(--gold);padding:0 19px;font-weight:800}.actions{display:flex;align-items:center;gap:10px;margin-left:auto}.outline,.cart-btn{background:transparent;border:1px solid #5a513b;color:#fff;border-radius:4px;padding:10px 13px}.cart-btn b{background:var(--gold);color:#111;border-radius:50%;padding:2px 7px;margin-left:5px}.nav{border-top:1px solid #292929}.nav-inner{max-width:1280px;margin:auto;padding:11px 26px;display:flex;gap:25px;overflow:auto}.nav a{color:#ddd;text-decoration:none;font-size:13px;white-space:nowrap}.nav a:hover{color:var(--gold2)}.hero{background:radial-gradient(ellipse at 78% 45%,#3c3320 0,#1b1a17 32%,#101010 70%);color:#fff;min-height:390px;display:flex;align-items:center}.hero-inner{max-width:1280px;width:100%;margin:auto;padding:65px 30px}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font:800 clamp(42px,6vw,72px)/1.05 "Playfair Display",Georgia,serif;max-width:700px;margin:17px 0}.hero h1 span{color:var(--gold2)}.hero p{color:#d1d0ca;max-width:550px;line-height:1.8}.primary{background:var(--gold);border:0;color:#111;padding:13px 22px;border-radius:3px;font-weight:800;margin-top:15px}.primary:hover,.searchbox button:hover{background:var(--gold2)}.wrap{max-width:1280px;margin:auto;padding:42px 26px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.kicker{color:#a18132;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}.section-head h2{font:700 30px "Playfair Display",Georgia,serif;margin:7px 0 0}.category-list{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.category{background:#fff;border:1px solid var(--line);padding:19px 12px;text-align:center;border-radius:4px;color:#222;font-weight:700}.category:hover,.category.active{border-color:var(--gold);background:#f5eedc}.category small{display:block;color:var(--muted);font-weight:400;margin-top:5px;font-size:11px}.status{font-size:12px;color:var(--muted);margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0000000d}.photo{height:220px;background:#eee;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.no-photo{color:#aaa;font-size:12px}.pbody{padding:15px}.pcat{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9a7a30}.pname{font-size:15px;font-weight:700;margin:7px 0;min-height:38px}.desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:18px}.price{font-size:19px;font-weight:800;color:#94701e;margin:13px 0}.add{width:100%;padding:11px;border:1px solid var(--gold);background:#fff;font-weight:700;border-radius:3px}.add:hover{background:var(--gold);color:#111}.empty{grid-column:1/-1;background:#fff;padding:35px;text-align:center;color:var(--muted);border:1px dashed #d6d0c2}.features{background:#171715;color:#fff}.feature-inner{max-width:1280px;margin:auto;padding:30px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.feature strong{color:var(--gold2);display:block;margin-bottom:5px}.feature span{font-size:12px;color:#bbb}.footer{background:#090909;color:#aaa;padding:35px 26px;text-align:center;font-size:12px;line-height:2}.footer b{color:var(--gold2);letter-spacing:2px}.toast{position:fixed;bottom:20px;right:20px;background:#171715;color:white;padding:13px 18px;border-left:3px solid var(--gold);z-index:50;display:none}.toast.show{display:block}.hidden{display:none!important}
+@media(max-width:900px){.category-list{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.head-inner{flex-wrap:wrap}.searchbox{order:3;max-width:none;flex-basis:100%}}
+@media(max-width:600px){.head-inner{padding:13px 15px;gap:12px}.brand{font-size:23px}.actions{gap:6px}.outline,.cart-btn{padding:8px}.nav-inner{padding:10px 15px;gap:18px}.hero-inner{padding:48px 20px}.hero{min-height:340px}.wrap{padding:32px 15px}.category-list{grid-template-columns:repeat(2,1fr);gap:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.pbody{padding:11px}.pname{font-size:13px}.price{font-size:17px}.feature-inner{grid-template-columns:1fr;gap:22px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">CORVION</div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<button class="gold" onclick="toggleLanguage()" id="lang">বাংলা</button>
-<span>🛒 <b id="cart">0</b></span>
-</nav>
+<div class="topline" id="topline">A PREMIUM SHOPPING EXPERIENCE · MADE FOR BANGLADESH</div>
+<header class="header">
+ <div class="head-inner">
+  <a class="brand" href="#">CORVION</a>
+  <form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"><button type="submit" aria-label="Search">⌕</button></form>
+  <div class="actions"><button class="outline" id="languageBtn" type="button">বাংলা</button><button class="cart-btn" type="button" onclick="showCart()">🛒 <span id="cartLabel">Cart</span> <b id="cartCount">0</b></button></div>
+ </div>
+ <nav class="nav"><div class="nav-inner"><a href="#">Home</a><a href="#categories" id="navCategories">Categories</a><a href="#products" id="navProducts">All Products</a><a href="#about" id="navAbout">About CORVION</a></div></nav>
 </header>
-<div class="hero">
-<h1 id="headline">Discover <span>Premium</span> Shopping</h1>
-<p id="subheadline">Fashion, Electronics, Grocery and more — All in one marketplace.</p>
-<button class="gold" onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
-</div>
-<div class="search">
-<input id="search" placeholder="Search products..." oninput="renderProducts()">
-</div>
-<section id="categories">
-<h2 id="catTitle">Shop by Category</h2>
-<div class="categories" id="categoryButtons"></div>
-</section>
-<section id="products">
-<h2 id="productTitle">Featured Products</h2>
-<div class="products" id="productGrid"></div>
-</section>
-<div class="info">
-<h2>Welcome to <span>CORVION</span></h2>
-<p id="infoText">Your trusted destination for everyday shopping.</p>
-<p>Secure Shopping | Quality Products | Great Value</p>
-</div>
-<footer>© 2026 CORVION. All Rights Reserved.</footer>
+<main>
+<section class="hero"><div class="hero-inner"><div class="eyebrow" id="heroEyebrow">THE MARKETPLACE, REIMAGINED</div><h1 id="heroTitle">Discover a world of <span>better shopping.</span></h1><p id="heroText">Explore fashion, electronics, beauty, groceries and everyday essentials — all in one place.</p><button class="primary" id="shopNow" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products →</button></div></section>
+<section class="wrap" id="categories"><div class="section-head"><div><div class="kicker" id="catKicker">EXPLORE</div><h2 id="catTitle">Shop by category</h2></div></div><div class="category-list" id="categoryList"></div></section>
+<section class="wrap" id="products" style="padding-top:5px"><div class="section-head"><div><div class="kicker" id="productKicker">HANDPICKED FOR YOU</div><h2 id="productTitle">Featured products</h2></div></div><div class="status" id="dataStatus">Loading products…</div><div class="grid" id="productGrid"></div></section>
+<section class="features" id="about"><div class="feature-inner"><div class="feature"><strong id="feature1">Thoughtful Selection</strong><span id="feature1b">Products for everyday life</span></div><div class="feature"><strong id="feature2">Shopping Made Simple</strong><span id="feature2b">A smooth, easy experience</span></div><div class="feature"><strong id="feature3">Made for Bangladesh</strong><span id="feature3b">Prices displayed in Bangladeshi Taka</span></div></div></section>
+</main>
+<footer class="footer"><b>CORVION</b><br><span id="footerText">Your destination for everyday shopping.</span><br>© <span id="year"></span> CORVION. All rights reserved.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 <script>
-const products=[
-{name:"Classic Fashion",category:"Fashion",price:1200,image:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500"},
-{name:"Smart Electronics",category:"Electronics",price:3500,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{name:"Beauty Essentials",category:"Cosmetics",price:850,image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"},
-{name:"Casual Shoes",category:"Shoes",price:1800,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{name:"Home Collection",category:"Home & Kitchen",price:2200,image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500"},
-{name:"Fresh Grocery",category:"Grocery",price:500,image:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"}
+const $=id=>document.getElementById(id);
+let products=[],cart=[],selectedCategory="All",isBangla=false;
+const demoProducts=[
+ {name:"Everyday Style",category:"Fashion",price:1200,image_url:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=700"},
+ {name:"Wireless Headphones",category:"Electronics",price:3500,image_url:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"},
+ {name:"Beauty Essentials",category:"Cosmetics",price:850,image_url:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"},
+ {name:"Casual Sneakers",category:"Shoes",price:1800,image_url:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"},
+ {name:"Modern Living",category:"Home & Kitchen",price:2200,image_url:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"},
+ {name:"Fresh Grocery",category:"Grocery",price:500,image_url:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=700"}
 ];
-let cart=0,selected="All",bangla=false;
-const categories=["All","Fashion","Electronics","Grocery","Cosmetics","Shoes","Home & Kitchen"];
+const categoryNames=["All","Fashion","Electronics","Grocery","Cosmetics","Shoes","Bags","Home & Kitchen"];
+const bn={All:"সব",Fashion:"ফ্যাশন",Electronics:"ইলেকট্রনিক্স",Grocery:"মুদি পণ্য",Cosmetics:"প্রসাধনী",Shoes:"জুতা",Bags:"ব্যাগ","Home & Kitchen":"ঘর ও রান্নাঘর"};
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return "৳ "+Number(v||0).toLocaleString("en-BD",{maximumFractionDigits:2});}
+function categoryOf(p){return p.category||p.category_name||"Other";}
+function nameOf(p){return p.name||p.product_name||p.title||"Product";}
 function renderCategories(){
-document.getElementById("categoryButtons").innerHTML=categories.map(c=>'<button onclick="selectCategory(\''+c+'\')">'+(bangla?({"All":"সব","Fashion":"ফ্যাশন","Electronics":"ইলেকট্রনিক্স","Grocery":"মুদি","Cosmetics":"প্রসাধনী","Shoes":"জুতা","Home & Kitchen":"ঘর ও রান্নাঘর"}[c]):c)+'</button>').join("");
+ const used=[...new Set([...categoryNames,...products.map(categoryOf)])];
+ $("categoryList").innerHTML=used.map(c=>'<button class="category '+(selectedCategory===c?'active':'')+'" data-category="'+escapeHTML(c)+'">'+escapeHTML(isBangla?(bn[c]||c):c)+'<small>'+(selectedCategory===c?(isBangla?'নির্বাচিত':'Selected'):(isBangla?'দেখুন':'Explore'))+'</small></button>').join("");
+ document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;renderCategories();renderProducts();}));
 }
-function selectCategory(c){selected=c;renderProducts()}
 function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let filtered=products.filter(p=>(selected==="All"||p.category===selected)&&p.name.toLowerCase().includes(q));
-document.getElementById("productGrid").innerHTML=filtered.map(p=>'<div class="card"><img src="'+p.image+'" alt="'+p.name+'"><div class="card-content"><h3>'+p.name+'</h3><p>'+p.category+'</p><div class="price">৳ '+p.price.toLocaleString("en-IN")+'</div><button class="gold" onclick="addCart()">'+(bangla?"কার্টে যোগ করুন":"Add to Cart")+'</button></div></div>').join("")||"<p>No products found.</p>";
+ const q=$("searchInput").value.trim().toLowerCase();
+ const filtered=products.filter(p=>(selectedCategory==="All"||categoryOf(p)===selectedCategory)&&[nameOf(p),categoryOf(p),p.description||""].join(" ").toLowerCase().includes(q));
+ $("productGrid").innerHTML=filtered.map(p=>{
+  const image=p.image_url||p.image||"";
+  return '<article class="product"><div class="photo">'+(image?'<img loading="lazy" src="'+escapeHTML(image)+'" alt="'+escapeHTML(nameOf(p))+'" onerror="this.style.display=\'none\'">':'<span class="no-photo">CORVION</span>')+'</div><div class="pbody"><div class="pcat">'+escapeHTML(categoryOf(p))+'</div><div class="pname">'+escapeHTML(nameOf(p))+'</div><div class="desc">'+escapeHTML(p.description||"")+'</div><div class="price">'+money(p.price)+'</div><button class="add" data-add="'+escapeHTML(p.id??nameOf(p))+'">'+(isBangla?'কার্টে যোগ করুন':'Add to Cart')+'</button></div></article>';
+ }).join("")||'<div class="empty">'+(isBangla?'কোনো পণ্য পাওয়া যায়নি।':'No products found. Please try another search.')+'</div>';
+ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
 }
-function addCart(){cart++;document.getElementById("cart").innerText=cart}
+function addToCart(id){const p=products.find(x=>String(x.id??nameOf(x))===String(id));if(!p)return;cart.push(p);$("cartCount").textContent=cart.length;toast(isBangla?'কার্টে যোগ হয়েছে':'Added to cart');}
+function showCart(){if(!cart.length){toast(isBangla?'আপনার কার্ট খালি':'Your cart is empty');return;}const total=cart.reduce((s,p)=>s+Number(p.price||0),0);toast((isBangla?'কার্টে ':'Cart: ')+cart.length+' | '+money(total));}
+let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2600);}
+async function loadProducts(){
+ const cfg=window.CORVION_CONFIG||{};
+ const ready=cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_URL.includes("YOUR_")&&!cfg.SUPABASE_ANON_KEY.includes("YOUR_");
+ if(ready&&window.supabase){
+  try{
+   const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+   const {data,error}=await client.from("products").select("*").order("id",{ascending:false});
+   if(error)throw error;
+   products=(data||[]).filter(p=>p.is_active!==false&&p.active!==false);
+   $("dataStatus").textContent=products.length?(isBangla?'Supabase থেকে পণ্য দেখানো হচ্ছে':'Showing live products from Supabase'):(isBangla?'এখনো কোনো পণ্য যোগ করা হয়নি':'No products have been added to the database yet.');
+  }catch(e){console.error("CORVION Supabase:",e);products=demoProducts;$("dataStatus").textContent=isBangla?'ডেটাবেস সংযোগ হয়নি — নমুনা পণ্য দেখানো হচ্ছে':'Could not load database products — showing sample products.';}
+ }else{products=demoProducts;$("dataStatus").textContent=isBangla?'Supabase সংযোগ সেটআপের অপেক্ষায় — নমুনা পণ্য':'Supabase setup pending — showing sample products.';}
+ renderCategories();renderProducts();
+}
 function toggleLanguage(){
-bangla=!bangla;
-document.getElementById("lang").innerText=bangla?"English":"বাংলা";
-document.getElementById("headline").innerHTML=bangla?'আপনার <span>প্রিমিয়াম</span> শপিং':'Discover <span>Premium</span> Shopping';
-document.getElementById("subheadline").innerText=bangla?"ফ্যাশন, ইলেকট্রনিক্স, মুদি ও আরও অনেক কিছু — একই মার্কেটপ্লেসে।":"Fashion, Electronics, Grocery and more — All in one marketplace.";
-document.getElementById("catTitle").innerText=bangla?"ক্যাটাগরি অনুযায়ী কিনুন":"Shop by Category";
-document.getElementById("productTitle").innerText=bangla?"বিশেষ পণ্য":"Featured Products";
-document.getElementById("infoText").innerText=bangla?"আপনার প্রতিদিনের কেনাকাটার বিশ্বস্ত ঠিকানা।":"Your trusted destination for everyday shopping.";
-renderCategories();renderProducts();
+ isBangla=!isBangla;
+ $("languageBtn").textContent=isBangla?"English":"বাংলা";
+ $("topline").textContent=isBangla?"বাংলাদেশের জন্য প্রিমিয়াম অনলাইন শপিং অভিজ্ঞতা":"A PREMIUM SHOPPING EXPERIENCE · MADE FOR BANGLADESH";
+ $("heroEyebrow").textContent=isBangla?"একটি নতুন শপিং অভিজ্ঞতা":"THE MARKETPLACE, REIMAGINED";
+ $("heroTitle").innerHTML=isBangla?'কেনাকাটার <span>নতুন ঠিকানা।</span>':'Discover a world of <span>better shopping.</span>';
+ $("heroText").textContent=isBangla?"ফ্যাশন, ইলেকট্রনিক্স, প্রসাধনী, মুদি ও দৈনন্দিন প্রয়োজনীয় পণ্য — সব এক জায়গায়।":"Explore fashion, electronics, beauty, groceries and everyday essentials — all in one place.";
+ $("shopNow").textContent=isBangla?"পণ্য দেখুন →":"Explore Products →";
+ $("catKicker").textContent=isBangla?"অনুসন্ধান করুন":"EXPLORE";$("catTitle").textContent=isBangla?"ক্যাটাগরি অনুযায়ী কিনুন":"Shop by category";
+ $("productKicker").textContent=isBangla?"আপনার জন্য বাছাই করা":"HANDPICKED FOR YOU";$("productTitle").textContent=isBangla?"জনপ্রিয় পণ্য":"Featured products";
+ $("searchInput").placeholder=isBangla?"পণ্য খুঁজুন...":"Search products...";
+ $("cartLabel").textContent=isBangla?"কার্ট":"Cart";
+ $("navCategories").textContent=isBangla?"ক্যাটাগরি":"Categories";$("navProducts").textContent=isBangla?"সব পণ্য":"All Products";$("navAbout").textContent=isBangla?"আমাদের সম্পর্কে":"About CORVION";
+ $("feature1").textContent=isBangla?"বাছাইকৃত পণ্য":"Thoughtful Selection";$("feature1b").textContent=isBangla?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Products for everyday life";
+ $("feature2").textContent=isBangla?"সহজ কেনাকাটা":"Shopping Made Simple";$("feature2b").textContent=isBangla?"সহজ ও সাবলীল অভিজ্ঞতা":"A smooth, easy experience";
+ $("feature3").textContent=isBangla?"বাংলাদেশের জন্য":"Made for Bangladesh";$("feature3b").textContent=isBangla?"বাংলাদেশি টাকায় মূল্য":"Prices in Bangladeshi Taka";
+ $("footerText").textContent=isBangla?"প্রতিদিনের কেনাকাটার বিশ্বস্ত ঠিকানা।":"Your destination for everyday shopping.";
+ renderCategories();renderProducts();
 }
-renderCategories();renderProducts();
+$("languageBtn").addEventListener("click",toggleLanguage);
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();renderProducts();$("products").scrollIntoView({behavior:"smooth"});});
+$("year").textContent=new Date().getFullYear();
+loadProducts();
 </script>
 </body>
 </html>
